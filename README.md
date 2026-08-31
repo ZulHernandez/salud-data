@@ -2,7 +2,11 @@
 
 Catálogo de cocteles de [¡Salud!](https://github.com/ZulHernandez/salud), servido como JSON estático vía [jsDelivr](https://www.jsdelivr.com/) (CDN gratuito sobre GitHub) para que la app no tenga que traer el catálogo empaquetado dentro de su JS.
 
-## Cómo se genera `drinks.json`
+## Publicación automática
+
+El repo de la app tiene un workflow (`.github/workflows/publish-drinks-data.yml`) que compila `drinks.json`, lo sube aquí y purga la caché de jsDelivr solo con hacer push a `main` en `salud` con cambios en `src/utils/drinks.js`, `glassware.js` o `licours.js`. Necesita el secret `SALUD_DATA_TOKEN` (un PAT con permiso de escritura sobre este repo) configurado en `salud`. Si ese workflow no está disponible, sigue el proceso manual de abajo.
+
+## Cómo se genera `drinks.json` (manual)
 
 No se edita este archivo a mano. Se sigue escribiendo el catálogo en `src/utils/drinks.js` dentro del repo de la app (con referencias directas a los vasos/licores, como hasta ahora), y se compila a este formato liviano corriendo, desde el repo de la app:
 
